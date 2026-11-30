@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café La Ladera</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Café La Ladera</h1>
+    <p>Café de especialidad · Barrio Belén</p>
+  </header>
+  <main>
+    <section id="menu-section">
+      <h2>Nuestra carta</h2>
+      <ul id="menu"></ul>
+    </section>
+    <section id="booking">
+      <h2>Reserva tu preparación</h2>
+      <form id="booking-form">
+        <label for="name">Tu nombre</label>
+        <input id="name" type="text" autocomplete="off">
+        <label for="method">Preparación</label>
+        <select id="method"></select>
+        <label for="cups">Tazas</label>
+        <input id="cups" type="number" value="1">
+        <button type="submit">Reservar</button>
+      </form>
+      <p id="message" role="status"></p>
+      <ul id="booking-list"></ul>
+    </section>
+  </main>
+  <footer>
+    <p>Café La Ladera · Todos los días, 8:00 a. m. a 8:00 p. m.</p>
+  </footer>
+</body>
+</html>

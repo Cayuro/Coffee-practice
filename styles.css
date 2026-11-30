@@ -1,0 +1,40 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: #2b1d14;
+  background: #fbf6ef;
+}
+
+header, footer {
+  background: #3b2416;
+  color: #fbf6ef;
+  padding: 16px 24px;
+}
+
+header a {
+  color: #fbf6ef;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  max-width: 320px;
+}
+
+button {
+  background: #3b2416;
+  color: #fbf6ef;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+#message {
+  font-weight: bold;
+}
