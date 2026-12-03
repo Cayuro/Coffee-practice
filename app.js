@@ -6,6 +6,7 @@ const products = [
   { name: "Prensa francesa", price: 5000, reservable: false },
 ];
 const DAILY_CUPS = 50;
+const CUPS_PER_PERSON = 2;
 const reservations = [{ name: "Ana", method: "Kyoto drip", cups: 2 }];
 
 const menu = document.querySelector("#menu");
@@ -18,11 +19,19 @@ const bookingList = document.querySelector("#booking-list");
 
 const formatPrice = (price) => `$${price.toLocaleString("es-CO")} la taza`;
 const cupsToday = () => reservations.reduce((total, r) => total + r.cups, 0);
+const cupsOf = (name) =>
+  reservations
+    .filter((r) => r.name.toLowerCase() === name.toLowerCase())
+    .reduce((total, r) => total + r.cups, 0);
 
 // Devuelve el texto del problema, o null si la reserva es válida.
 const checkReservation = (name, cups) => {
   if (name === "") return "escribe tu nombre para anotar la reserva.";
   if (!Number.isInteger(cups) || cups < 1) return "pide al menos 1 taza.";
+  const already = cupsOf(name);
+  if (already + cups > CUPS_PER_PERSON) {
+    return `el máximo es ${CUPS_PER_PERSON} tazas por persona y ${name} ya tiene ${already}.`;
+  }
   const left = DAILY_CUPS - cupsToday();
   if (cups > left) return `hoy solo quedan ${left} tazas con reserva.`;
   return null;
