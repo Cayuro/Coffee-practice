@@ -3,6 +3,7 @@ body {
   margin: 0;
   color: #2b1d14;
   background: #fbf6ef;
+  line-height: 1.4;
 }
 
 header, footer {
@@ -28,7 +29,7 @@ form {
 }
 
 button {
-  background: #3b2416;
+  background: #c25b12;
   color: #fbf6ef;
   border: 0;
   border-radius: 6px;
