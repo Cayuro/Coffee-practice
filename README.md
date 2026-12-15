@@ -1,27 +1,21 @@
-# Café La Ladera
+# Plutón Joyería — React + Vite + Three.js
 
-La página del café: carta, reservas, cata del sábado, horario y las visitas de quienes ya pasaron. Es HTML, CSS y JavaScript sin instalar nada.
+Sitio web gráfico e interactivo para **Plutón Joyería** (Medellín, Colombia), construido con la estética principal de **Plutón** (obsidiana, oro champaña `#B69F83`, marfil cálido y tipografía editorial) combinada con la interactividad y refinamiento UI de **Bracarli** (botones píldora, cambio de imagen en hover, visor con zoom y diseño espacioso).
 
-## Cómo abrirlo
-- Con doble clic en `index.html`. Las visitas muestran un aviso: solo se cargan cuando la página está publicada.
-- O con un servidor local desde esta carpeta: `python -m http.server 8000` y abre `http://localhost:8000`.
-- Publicada con GitHub Pages: la dirección sale en **Settings → Pages**.
+Incluye:
+- **Collar 3D interactivo con dije de caballo** (`InteractiveNecklace3D.jsx` en Three.js): el dije tiene física de peso/péndulo real que persigue el cursor y reacciona a clics.
+- **Soporte automático para tu modelo de Meshy (`https://www.meshy.ai/s/C3wBG6`):** si descargas el archivo `.glb` desde Meshy y lo guardas como `public/models/caballo.glb`, el visor 3D lo carga automáticamente colgado de la cadena de oro 18K. Si no existe el archivo, muestra el dije escultórico 3D procedural de caballo.
+- **Catálogo curado + Lookbook gráfico** (sin pasarelas de pago).
+- **Diseña tu Joya** (selector guiado de fabricación a medida conectado a WhatsApp).
+- **Reseñas de Google** conectadas al Place ID real de Plutón Joyería (`ChIJQxyEZQApRI4Rkcx79NcJb8Q`).
 
-## Lo que ya sabemos hacer
+## Cómo ejecutarlo localmente
 
-| Encuentro | Qué se aplicó | Dónde está en el código |
-|---|---|---|
-| 1 · Tareas de una página | HTML semántico: una tarea clara por zona (carta, reserva, cata, horario) | `index.html`: `header`, `nav`, `main`, `section`, `footer` |
-| 2 · Una página en dos anchos | Cajas con `box-sizing`, Flexbox en la navegación, Grid en la portada y en cada fila de la carta, una media query | `styles.css`: `.wrap`, `nav ul`, `.hero-grid`, `.product`, `@media (min-width: 48rem)` |
-| 3 · Datos que se vuelven página | La carta sale de un arreglo; función que crea tarjetas con `textContent`; aviso si la lista está vacía | `app.js`: `products`, `createCard`, `renderProducts` |
-| 4 · La página responde | Filtros con botones, formulario de reserva con sus reglas (2 tazas por persona, 50 al día, la prensa no se reserva), cata del sábado (8 cupos, $45.000) | `index.html`: `#filters`, `#booking-form`, `#tasting-form`; `app.js`: eventos y `show` |
-| 5 · Depurar con evidencia | Reglas en funciones pequeñas y con nombres claros, separadas de la pantalla; la consola queda limpia | `logic.js`: `checkReservation`, `checkTasting`, `sumFor` |
-| 6 · Validar y revisar | `label` con `for`, `alt`, foco visible, contraste, mensajes con texto; lista de revisión | `index.html`, `styles.css` (`:focus-visible`), `REVISION.md` |
-| 7 · Historia con Git | Un commit por cambio y por encuentro, `develop` y `main`, la etiqueta `v1.1`, `config.js` fuera del seguimiento | `git log --oneline --graph --all`, `.gitignore`, `config.example.js` |
-| 8 · Colaborar con pull requests | Tu visita en `visitas/<usuario>.json` llega por fork y pull request; la página pinta una tarjeta por archivo y omite los JSON inválidos | `visitas/`, `visits.js`, `logic.js`: `parseVisit` |
+```bash
+npm install
+npm run dev
+```
 
-## Las visitas
-Mira `visitas/README.md` para dejar la tuya. La página las lee con la API pública de GitHub; un archivo con JSON inválido se omite y la consola (F12) dice cuál fue.
+## Despliegue en Vercel
 
-## Probar las reglas
-Con la página abierta, en la consola: `checkReservation([], "Laura", 3)` devuelve el texto del problema; con 1 taza devuelve `null`.
+Vercel detecta automáticamente **Vite** (`npm run build` → `dist`).

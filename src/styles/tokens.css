@@ -1,0 +1,35 @@
+:root {
+  /* Estilo principal: Plutón Joyería (obsidiana, oro champaña/caqui, marfil cálido)
+     + mejoras de interacción y geometría inspiradas en Bracarli */
+  --color-brand-dark: #151412;
+  --color-brand-dark-hover: #26231f;
+  --color-brand-obsidian: #0d0c0b;
+  --color-brand-gold: #b69f83;
+  --color-brand-gold-light: #d6c3a8;
+  --color-brand-sage: #ebe3d6;
+  --color-brand-sage-soft: #f7f4ee;
+  --color-brand-bg: #faf8f5;
+  --color-brand-surface: #f2eee7;
+  --color-brand-price: #8c7355;
+  --color-brand-emerald: #17484c;
+  --color-brand-muted: #665f56;
+  --color-overlay: rgba(13, 12, 11, 0.68);
+  --color-border: rgba(21, 20, 18, 0.12);
+
+  /* Tipografía: serif escultórica Plutón + Jost editorial (Bracarli) */
+  --font-sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+
+  /* Geometría refinada (Bracarli Concept) */
+  --rounded-pill: 3.75rem;
+  --rounded-card: clamp(0.625rem, 1.053vw, 1.25rem);
+  --rounded-input: 0.75rem;
+
+  /* Layout */
+  --page-max-width: 1440px;
+  --section-gap: clamp(3.5rem, 6vw, 6rem);
+  --side-padding: clamp(1.25rem, 3vw, 3rem);
+
+  /* Transiciones */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
