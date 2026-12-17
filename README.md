@@ -1,6 +1,6 @@
 # Plutón Joyería
 
-Publicada: https://joyeria-practica.vercel.app  
+Publicada: https://cafe-juanes.vercel.app  
 API Backend (Render): https://coffee-practice.onrender.com *(configurada en `VITE_API_URL`)*
 
 Sitio web en **React + Vite** con backend en **Java 21 + Spring Boot 3.4** (arquitectura en capas, SOLID y KISS) para **Plutón Joyería** (`Cl. 52 #73-124 local 1186, Medellín`).
