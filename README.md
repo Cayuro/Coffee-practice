@@ -1,7 +1,7 @@
 # Plutón Joyería
 
-Publicada: https://TU-PROYECTO.vercel.app *(reemplazar por tu URL final de Vercel)*  
-API Backend (Render): https://TU-SERVICIO.onrender.com *(configurada en `VITE_API_URL`)*
+Publicada: https://joyeria-practica.vercel.app  
+API Backend (Render): https://coffee-practice.onrender.com *(configurada en `VITE_API_URL`)*
 
 Sitio web en **React + Vite** con backend en **Java 21 + Spring Boot 3.4** (arquitectura en capas, SOLID y KISS) para **Plutón Joyería** (`Cl. 52 #73-124 local 1186, Medellín`).
 
@@ -16,7 +16,7 @@ Elegí separar la validación de reservas en una función pura pequeña (`valida
 
 ## Qué falta
 - Conectar la capa `repository/` de Spring Boot a PostgreSQL persistente (actualmente usa repositorios en memoria detrás de interfaces `ProductRepository`, `UserRepository` y `ReservationRepository`, listos para intercambiar por Spring Data JPA sin tocar controladores ni servicios).
-- Reemplazar las URLs de ejemplo arriba por los dominios finales asignados por Vercel y Render tras el despliegue.
+- Configurar una `GOOGLE_PLACES_API_KEY` en Render si se desea traer reseñas en tiempo real desde Google Places en lugar del fallback curado.
 
 ## Protección de datos (Ley 1581 de 2012)
 - Documentos versionados en [`legal/privacy.md`](./legal/privacy.md), [`legal/cookies.md`](./legal/cookies.md) y [`legal/terms.md`](./legal/terms.md) y accesibles desde el footer y el formulario de reservas.
