@@ -5,6 +5,7 @@ import { BRAND, buildWhatsAppUrl } from '../data/catalog';
 const NAV_LINKS = [
   { label: 'Colecciones', href: '#colecciones' },
   { label: 'Catálogo', href: '#catalogo' },
+  { label: 'Reservas', href: '#reservas' },
   { label: 'Diseña tu Joya', href: '#fabricacion' },
   { label: 'Reseñas', href: '#resenas' },
   { label: 'Contacto', href: '#contacto' },

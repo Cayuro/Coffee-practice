@@ -21,9 +21,9 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         List<String> origins = properties.cors() != null && properties.cors().allowedOrigins() != null
                 ? properties.cors().allowedOrigins()
-                : List.of("http://localhost:5173");
+                : List.of("http://localhost:5173", "http://localhost:5500", "https://*.vercel.app");
 
-        registry.addMapping("/api/**")
+        registry.addMapping("/**")
                 .allowedOriginPatterns(origins.toArray(String[]::new))
                 .allowedMethods("GET", "POST", "OPTIONS")
                 .allowedHeaders("*");

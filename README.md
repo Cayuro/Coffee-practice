@@ -1,62 +1,40 @@
 # Plutón Joyería
 
-Sitio web oficial en **React + Vite** para **Plutón Joyería** (Medellín, Colombia), enfocado en alta joyería artesanal en oro 18K certificado, gemas naturales, fabricación a medida y servicios de taller.
+Publicada: https://TU-PROYECTO.vercel.app *(reemplazar por tu URL final de Vercel)*  
+API Backend (Render): https://TU-SERVICIO.onrender.com *(configurada en `VITE_API_URL`)*
 
-## Qué incluye el proyecto
+Sitio web en **React + Vite** con backend en **Java 21 + Spring Boot 3.4** (arquitectura en capas, SOLID y KISS) para **Plutón Joyería** (`Cl. 52 #73-124 local 1186, Medellín`).
 
-- **Portada editorial y lookbook gráfico:** exhibición visual de las colecciones principales (Anillos & Esmeraldas, Cadenas Italianas, Diseño Contemporáneo y Pulsos).
-- **Catálogo interactivo sin pasarela de pagos:** filtros por categoría, búsqueda rápida, cambio de vista en hover y modal de inspección con zoom y consulta directa por WhatsApp.
-- **Diseña tu Joya (Fabricación a medida):** configurador guiado en 3 pasos (tipo de joya, tono de oro 18K y gema) que genera una cotización lista para enviar por WhatsApp.
-- **Servicios de taller:** limpieza con ultrasonido, espectrometría y prueba de oro, reparación/soldadura fina y recorte a medida.
-- **Reseñas de Google:** sección enlazada al perfil oficial de Plutón Joyería en Google.
-- **Contacto directo:** punto físico en Medellín (`Cl. 52 #73-124 local 1186`), horarios, redes sociales y formulario conectado a WhatsApp.
+## Tarea completa con sesión (criterio 2)
+1. Ir a **Reservas** → **Crear cuenta** (`POST /register` → `201`).
+2. **Iniciar sesión** (`POST /token` → `200`, guarda el token en `sessionStorage`, nunca en `localStorage` ni en el código).
+3. Elegir una joya/cita, fecha y cantidad (máximo 2 piezas), marcar la casilla de autorización **Ley 1581** y confirmar (`POST /reservations` con `Authorization: Bearer <token>` → `201`).
+4. Ver el mensaje de confirmación con referencia `RES-...` sin errores en la consola.
 
-## Tecnologías
+## Una decisión
+Elegí separar la validación de reservas en una función pura pequeña (`validateReservation` en `src/utils/validation.js`, expuesta en `window.validateReservation`) y guardar el token únicamente en `sessionStorage` porque permite probar las reglas de negocio directamente en consola (devuelve `null` con 2 piezas y un mensaje claro con 3), mantiene el componente desacoplado de la validación y garantiza que la sesión se limpie al cerrar la pestaña sin filtrar credenciales en el repositorio.
 
-- React 19 + Vite 6
-- Lucide React (iconografía)
-- CSS modular con design tokens (`src/styles/tokens.css` y `src/styles/global.css`)
+## Qué falta
+- Conectar la capa `repository/` de Spring Boot a PostgreSQL persistente (actualmente usa repositorios en memoria detrás de interfaces `ProductRepository`, `UserRepository` y `ReservationRepository`, listos para intercambiar por Spring Data JPA sin tocar controladores ni servicios).
+- Reemplazar las URLs de ejemplo arriba por los dominios finales asignados por Vercel y Render tras el despliegue.
+
+## Protección de datos (Ley 1581 de 2012)
+- Documentos versionados en [`legal/privacy.md`](./legal/privacy.md), [`legal/cookies.md`](./legal/cookies.md) y [`legal/terms.md`](./legal/terms.md) y accesibles desde el footer y el formulario de reservas.
+- Minimización de datos (solo nombre, correo y fecha), casilla sin premarcar y registro de evidencia de consentimiento (`policyVersion: "1.0"`, `acceptedAt`, `purposes: ["booking"]`).
 
 ## Ejecución local
 
+Frontend:
 ```bash
 npm install
 npm run dev
 ```
 
-## Compilación para producción (Vercel)
-
-```bash
-npm run build
-```
-
-Vercel detecta automáticamente **Vite** (`npm run build` → `dist`).
-
-## Backend API (Java 21 + Spring Boot 3.4)
-
-En la carpeta [`backend/`](./backend) se incluye una API REST con **arquitectura en capas (Layered Architecture)**, principios **SOLID** y enfoque **KISS**:
-
-- `controller/` — Endpoints HTTP REST (`/api/v1/products`, `/api/v1/reviews`, `/api/v1/redirects/{slug}`, `/api/v1/inquiries`)
-- `service/` — Interfaces e implementaciones de negocio
-- `repository/` — Interfaces de acceso a datos e implementaciones en memoria (listas para cambiar a JPA/PostgreSQL)
-- `client/` — Cliente HTTP para **Google Places API** (reseñas reales con fallback automático)
-- `config/` y `exception/` — CORS configurable para Vercel y manejo centralizado de errores
-
-### Ejecutar el backend localmente
-
+Backend:
 ```bash
 cd backend
-GOOGLE_PLACES_API_KEY=tu_api_key mvn spring-boot:run
+mvn spring-boot:run
 ```
-
-Luego en el frontend crea `.env` a partir de [`.env.example`](./.env.example):
-
-```env
-VITE_API_URL=http://localhost:8080
-```
-
-Para desplegar el backend en **Render, Railway o Cloud Run**, usa el [`backend/Dockerfile`](./backend/Dockerfile) y configura `VITE_API_URL` en las variables de entorno de **Vercel**.
 
 ## Licencia
-
-Todos los derechos reservados. Consulta el archivo [LICENSE](./LICENSE) para más detalles.
+Todos los derechos reservados. Consulta [LICENSE](./LICENSE).

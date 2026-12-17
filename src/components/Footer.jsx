@@ -1,6 +1,6 @@
 import { BRAND, buildWhatsAppUrl } from '../data/catalog';
 
-export default function Footer() {
+export default function Footer({ onOpenLegal }) {
   return (
     <footer className="site-footer">
       <div className="container">
@@ -66,6 +66,17 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} {BRAND.name}. Todos los derechos reservados.</span>
+          <div className="footer-legal-links">
+            <button type="button" onClick={() => onOpenLegal?.('privacy')}>
+              Privacidad (Ley 1581)
+            </button>
+            <button type="button" onClick={() => onOpenLegal?.('cookies')}>
+              Cookies
+            </button>
+            <button type="button" onClick={() => onOpenLegal?.('terms')}>
+              Términos
+            </button>
+          </div>
           <span>{BRAND.address}</span>
         </div>
       </div>

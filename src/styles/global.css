@@ -1258,10 +1258,11 @@ a {
 .form-field select,
 .form-field textarea {
   width: 100%;
+  min-height: 44px;
   padding: 0.8rem 1rem;
   border-radius: var(--rounded-input);
   border: 1px solid var(--color-border);
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--color-brand-dark);
   background: #ffffff;
 }
@@ -1280,6 +1281,196 @@ a {
   background: var(--color-brand-sage-soft);
   color: var(--color-brand-dark);
   font-size: 0.88rem;
+}
+
+/* Reservas con sesión y Ley 1581 */
+.booking-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: start;
+}
+
+.booking-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+}
+
+.booking-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.25rem;
+}
+
+.auth-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-tabs .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+}
+
+.session-active-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.session-active-box h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.session-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--rounded-input);
+  background: var(--color-brand-sage-soft);
+  font-size: 0.86rem;
+  color: var(--color-brand-muted);
+}
+
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--color-brand-muted);
+  cursor: pointer;
+}
+
+.consent-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+  accent-color: var(--color-brand-dark);
+}
+
+.inline-legal-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-brand-dark);
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-feedback--error {
+  background: #fdecec;
+  color: #991b1b;
+  border: 1px solid #f5c2c2;
+}
+
+.reservations-list {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.reservations-list h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-brand-price);
+  margin-bottom: 0.75rem;
+}
+
+.reservations-list ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.reservations-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--rounded-input);
+  background: var(--color-brand-surface);
+  font-size: 0.88rem;
+}
+
+.res-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--rounded-pill);
+  background: var(--color-brand-dark);
+  color: var(--color-brand-gold-light);
+}
+
+.legal-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  position: relative;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+}
+
+.legal-dialog h3 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.legal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-size: 0.94rem;
+  color: var(--color-brand-muted);
+  line-height: 1.65;
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-legal-links button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Modal Lightbox de inspección de joya */
