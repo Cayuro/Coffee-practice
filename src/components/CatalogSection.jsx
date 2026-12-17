@@ -1,13 +1,27 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Search, ZoomIn } from 'lucide-react';
 import { CATEGORIES, PRODUCTS, formatCOP } from '../data/catalog';
+import { fetchProducts } from '../services/api';
 
 export default function CatalogSection({ activeCategory, onCategoryChange, onInspectProduct }) {
   const [query, setQuery] = useState('');
+  const [products, setProducts] = useState(PRODUCTS);
+
+  useEffect(() => {
+    let active = true;
+    fetchProducts().then((items) => {
+      if (active && Array.isArray(items) && items.length > 0) {
+        setProducts(items);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       const matchesCategory = activeCategory === 'Todos' || product.category === activeCategory;
       const matchesQuery =
         !normalized ||
@@ -16,7 +30,7 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
         product.category.toLowerCase().includes(normalized);
       return matchesCategory && matchesQuery;
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, query, products]);
 
   return (
     <section className="section" id="catalogo">

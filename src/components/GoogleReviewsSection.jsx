@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Star, ExternalLink, PenLine } from 'lucide-react';
 import { BRAND, GOOGLE_REVIEWS } from '../data/catalog';
+import { fetchGoogleReviews } from '../services/api';
 
 function GoogleGIcon() {
   return (
@@ -25,6 +27,25 @@ function GoogleGIcon() {
 }
 
 export default function GoogleReviewsSection() {
+  const [data, setData] = useState({
+    rating: 5.0,
+    googleReviewsUrl: BRAND.googleReviewsUrl,
+    googleWriteReviewUrl: BRAND.googleWriteReviewUrl,
+    reviews: GOOGLE_REVIEWS,
+  });
+
+  useEffect(() => {
+    let active = true;
+    fetchGoogleReviews().then((result) => {
+      if (active && result?.reviews?.length) {
+        setData(result);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section className="section reviews-band" id="resenas">
       <div className="container">
@@ -42,8 +63,8 @@ export default function GoogleReviewsSection() {
           <div className="google-summary-card">
             <div className="google-summary-top">
               <GoogleGIcon />
-              <span className="google-score">5.0</span>
-              <div className="google-stars" aria-label="Calificación 5 de 5 estrellas">
+              <span className="google-score">{Number(data.rating || 5).toFixed(1)}</span>
+              <div className="google-stars" aria-label="Calificación en Google">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <Star key={index} size={16} fill="#eab308" stroke="#eab308" />
                 ))}
@@ -52,7 +73,7 @@ export default function GoogleReviewsSection() {
 
             <div className="google-summary-actions">
               <a
-                href={BRAND.googleReviewsUrl}
+                href={data.googleReviewsUrl || BRAND.googleReviewsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-pill btn-pill-outline"
@@ -61,7 +82,7 @@ export default function GoogleReviewsSection() {
                 <ExternalLink size={14} />
               </a>
               <a
-                href={BRAND.googleWriteReviewUrl}
+                href={data.googleWriteReviewUrl || BRAND.googleWriteReviewUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="btn-pill btn-pill-primary"
@@ -74,7 +95,7 @@ export default function GoogleReviewsSection() {
         </div>
 
         <div className="reviews-grid">
-          {GOOGLE_REVIEWS.map((review) => (
+          {data.reviews.map((review) => (
             <article key={review.id} className="review-card">
               <div className="review-card-top">
                 <div className="review-author">

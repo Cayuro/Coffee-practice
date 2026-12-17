@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Instagram, Clock, Send } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '../data/catalog';
+import { submitInquiry } from '../services/api';
 
 export default function ContactSection() {
   const [form, setForm] = useState({
@@ -16,18 +17,12 @@ export default function ContactSection() {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    const text = [
-      `Hola Plutón Joyería, soy ${form.name}.`,
-      form.phone ? `Mi teléfono: ${form.phone}` : null,
-      `Motivo: ${form.topic}`,
-      `Mensaje: ${form.message}`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-
-    window.open(buildWhatsAppUrl(text), '_blank', 'noopener,noreferrer');
+    const result = await submitInquiry(form);
+    if (result?.whatsappRedirectUrl) {
+      window.open(result.whatsappRedirectUrl, '_blank', 'noopener,noreferrer');
+    }
     setSent(true);
   };
 

@@ -1,0 +1,11 @@
+server:
+  port: ${PORT:8080}
+
+pluton:
+  cors:
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,https://*.vercel.app}
+  whatsapp-number: ${WHATSAPP_NUMBER:573206658171}
+  google:
+    place-id: ${GOOGLE_PLACE_ID:ChIJQxyEZQApRI4Rkcx79NcJb8Q}
+    api-key: ${GOOGLE_PLACES_API_KEY:}
+    language: es
