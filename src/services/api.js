@@ -1,6 +1,9 @@
 import { BRAND, GOOGLE_REVIEWS, PRODUCTS, buildWhatsAppUrl } from '../data/catalog';
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const DEFAULT_API_URL = 'https://coffee-practice.onrender.com';
+const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/$/, '');
+const SERVICE_UNAVAILABLE_MSG =
+  'En este momento no pudimos conectar con el servicio de reservas. Intenta nuevamente en unos segundos o escríbenos por WhatsApp.';
 
 const SESSION_TOKEN_KEY = 'pluton_session_token';
 const SESSION_USER_KEY = 'pluton_session_user';
@@ -40,70 +43,85 @@ async function parseErrorMessage(response, fallback) {
 }
 
 export async function registerAccount({ name, email, password, consentAccepted }) {
-  if (!API_BASE) {
-    throw new Error('Configura VITE_API_URL apuntando a tu backend en Render para crear cuenta.');
+  try {
+    const response = await fetch(`${API_BASE}/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password, consentAccepted }),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await parseErrorMessage(response, 'No pudimos crear tu cuenta. Revisa los datos e intenta de nuevo.')
+      );
+    }
+
+    return await response.json();
+  } catch (err) {
+    if (err instanceof TypeError) {
+      throw new Error(SERVICE_UNAVAILABLE_MSG);
+    }
+    throw err;
   }
-
-  const response = await fetch(`${API_BASE}/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, email, password, consentAccepted }),
-  });
-
-  if (!response.ok) {
-    throw new Error(await parseErrorMessage(response, 'No se pudo crear la cuenta.'));
-  }
-
-  return response.json();
 }
 
 export async function loginAccount({ email, password }) {
-  if (!API_BASE) {
-    throw new Error('Configura VITE_API_URL apuntando a tu backend en Render para iniciar sesión.');
+  try {
+    const response = await fetch(`${API_BASE}/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await parseErrorMessage(response, 'Correo o contraseña incorrectos. Verifica tus datos.')
+      );
+    }
+
+    const data = await response.json();
+    saveSession(data.access_token, { name: data.name, email: data.email });
+    return data;
+  } catch (err) {
+    if (err instanceof TypeError) {
+      throw new Error(SERVICE_UNAVAILABLE_MSG);
+    }
+    throw err;
   }
-
-  const response = await fetch(`${API_BASE}/token`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-
-  if (!response.ok) {
-    throw new Error(await parseErrorMessage(response, 'Credenciales inválidas.'));
-  }
-
-  const data = await response.json();
-  saveSession(data.access_token, { name: data.name, email: data.email });
-  return data;
 }
 
 export async function createReservation(payload) {
-  if (!API_BASE) {
-    throw new Error('Configura VITE_API_URL apuntando a tu backend en Render para reservar.');
-  }
-
   const session = getStoredSession();
   if (!session?.token) {
-    throw new Error('Debes iniciar sesión antes de reservar.');
+    throw new Error('Inicia sesión para poder confirmar tu reserva.');
   }
 
-  const response = await fetch(`${API_BASE}/reservations`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${session.token}`,
-    },
-    body: JSON.stringify({
-      ...payload,
-      policyVersion: '1.0',
-    }),
-  });
+  try {
+    const response = await fetch(`${API_BASE}/reservations`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.token}`,
+      },
+      body: JSON.stringify({
+        ...payload,
+        policyVersion: '1.0',
+      }),
+    });
 
-  if (!response.ok) {
-    throw new Error(await parseErrorMessage(response, 'No se pudo registrar la reserva.'));
+    if (!response.ok) {
+      throw new Error(
+        await parseErrorMessage(response, 'No pudimos registrar tu reserva. Intenta nuevamente.')
+      );
+    }
+
+    return await response.json();
+  } catch (err) {
+    if (err instanceof TypeError) {
+      throw new Error(SERVICE_UNAVAILABLE_MSG);
+    }
+    throw err;
   }
-
-  return response.json();
 }
 
 export async function fetchMyReservations() {

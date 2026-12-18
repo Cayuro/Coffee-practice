@@ -153,7 +153,7 @@ export default function ReservationSection({ onOpenLegal }) {
           <h2 className="section-title">Crea tu Cuenta y Reserva</h2>
           <p className="section-lead">
             Crea tu cuenta, inicia sesión y aparta tu cita en nuestro local de Medellín (máximo 2
-            piezas por reserva). Tu sesión se guarda únicamente en <code>sessionStorage</code>.
+            piezas por reserva) con atención personalizada.
           </p>
         </div>
 
@@ -170,9 +170,8 @@ export default function ReservationSection({ onOpenLegal }) {
                   {session.user.email}
                 </p>
                 <p className="session-note">
-                  <ShieldCheck size={16} aria-hidden="true" /> Token guardado en{' '}
-                  <code>sessionStorage</code>. Recargar mantiene tu sesión hasta que pulses «Cerrar
-                  sesión».
+                  <ShieldCheck size={16} aria-hidden="true" /> Tu sesión permanece activa mientras
+                  navegas en esta pestaña. Puedes cerrarla en cualquier momento.
                 </p>
 
                 <button
