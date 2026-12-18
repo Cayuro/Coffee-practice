@@ -39,7 +39,7 @@ async function parseErrorMessage(response, fallback) {
   }
 }
 
-export async function registerAccount({ name, email, password }) {
+export async function registerAccount({ name, email, password, consentAccepted }) {
   if (!API_BASE) {
     throw new Error('Configura VITE_API_URL apuntando a tu backend en Render para crear cuenta.');
   }
@@ -47,7 +47,7 @@ export async function registerAccount({ name, email, password }) {
   const response = await fetch(`${API_BASE}/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name, email, password }),
+    body: JSON.stringify({ name, email, password, consentAccepted }),
   });
 
   if (!response.ok) {

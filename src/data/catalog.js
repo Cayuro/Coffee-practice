@@ -39,7 +39,7 @@ export const LOOKBOOK_TILES = [
     title: 'Anillos & Esmeraldas',
     tag: 'Alta Joyería 18K',
     category: 'Anillos',
-    image: '/images/editorial/anillo-esmeraldas-editorial.png',
+    image: '/images/editorial/anillo-esmeraldas-editorial.webp',
     layout: 'tall',
   },
   {
@@ -47,7 +47,7 @@ export const LOOKBOOK_TILES = [
     title: 'Cadenas Italianas',
     tag: 'Oro Ley 750',
     category: 'Cadenas',
-    image: '/images/editorial/cubana-roca.png',
+    image: '/images/editorial/cubana-roca.webp',
     layout: 'normal',
   },
   {
@@ -55,7 +55,7 @@ export const LOOKBOOK_TILES = [
     title: 'Diseño Contemporáneo',
     tag: 'Hecho en Medellín',
     category: 'Anillos',
-    image: '/images/editorial/anillo-eslabon.png',
+    image: '/images/editorial/anillo-eslabon.webp',
     layout: 'normal',
   },
   {
@@ -63,7 +63,7 @@ export const LOOKBOOK_TILES = [
     title: 'Pulsos & Brazaletes',
     tag: 'Brillo Atemporal',
     category: 'Pulsos',
-    image: '/images/editorial/pulsera-tenis.png',
+    image: '/images/editorial/pulsera-tenis.webp',
     layout: 'wide',
   },
 ];
@@ -89,8 +89,8 @@ export const PRODUCTS = [
     ref: 'ANIES-010',
     specs: 'Oro 18K • Esmeraldas Colombianas • Talla 10',
     badge: 'Esmeralda Natural',
-    image: '/images/products/anillo-esmeraldas-dual.jpg',
-    hoverImage: '/images/products/anillo-esmeraldas-dual-hover.jpg',
+    image: '/images/products/anillo-esmeraldas-dual.webp',
+    hoverImage: '/images/products/anillo-esmeraldas-dual-hover.webp',
     description:
       'Anillo abierto en oro 18K engastado con dos esmeraldas colombianas de corte esmeralda. Una pieza arquitectónica que combina pureza y carácter.',
   },
@@ -102,7 +102,7 @@ export const PRODUCTS = [
     ref: 'CADCU-18K',
     specs: 'Oro Amarillo 18K • 45 cm – 60 cm',
     badge: 'Clásico Plutón',
-    image: '/images/editorial/cubana-roca.png',
+    image: '/images/editorial/cubana-roca.webp',
     description:
       'Cadena tejido cubano elaborada en oro de 18 kilates certificado. Acabado espejo con cierre reforzado, disponible en distintos gramajes y longitudes.',
   },
@@ -114,7 +114,7 @@ export const PRODUCTS = [
     ref: 'TOPDI00270',
     specs: 'Oro 18K • Diamante Natural • 3mm',
     badge: 'Diamante Natural',
-    image: '/images/products/topos-diamante.png',
+    image: '/images/products/topos-diamante.webp',
     description:
       'Topos con diamante natural engastados en oro 18K. Un clásico imprescindible que ilumina el rostro con discreción y elegancia eterna.',
   },
@@ -126,7 +126,7 @@ export const PRODUCTS = [
     ref: 'DIJZA00160',
     specs: 'Oro Amarillo 18K • Zafiro Azul Natural',
     badge: 'Gema Natural',
-    image: '/images/products/dije-zafiro.jpg',
+    image: '/images/products/dije-zafiro.webp',
     description:
       'Dije de zafiro azul en corte ovalado engastado en oro amarillo 18K. Combina la profundidad del zafiro con el cálido reflejo del oro artesanal.',
   },
@@ -137,8 +137,8 @@ export const PRODUCTS = [
     price: 990000,
     ref: 'CANEN00103',
     specs: 'Oro 18K • Acabado Entorchado • Gran Presencia',
-    image: '/images/products/candongas-entorchadas.jpg',
-    hoverImage: '/images/products/candongas-entorchadas-hover.jpg',
+    image: '/images/products/candongas-entorchadas.webp',
+    hoverImage: '/images/products/candongas-entorchadas-hover.webp',
     description:
       'Candongas entorchadas grandes elaboradas en oro 18K. Su textura helicoidal captura la luz en cada movimiento con ligereza y porte.',
   },
@@ -150,7 +150,7 @@ export const PRODUCTS = [
     ref: 'PULTEN-18K',
     specs: 'Oro 18K • Engaste Continuo • Bajo Pedido',
     badge: 'Alta Joyería',
-    image: '/images/editorial/pulsera-tenis.png',
+    image: '/images/editorial/pulsera-tenis.webp',
     description:
       'Brazalete tenis en oro 18K con línea continua de gemas de máximo brillo. Fabricada a medida con broche de doble seguridad.',
   },
@@ -161,7 +161,7 @@ export const PRODUCTS = [
     price: null,
     ref: 'ANIGC-18K',
     specs: 'Oro Amarillo 18K • Diseño Geométrico',
-    image: '/images/editorial/anillo-eslabon.png',
+    image: '/images/editorial/anillo-eslabon.webp',
     description:
       'Anillo de inspiración eslabón en oro 18K. Líneas limpias y pulido a mano en nuestro taller de Medellín.',
   },

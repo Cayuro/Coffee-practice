@@ -1,27 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Search, ZoomIn } from 'lucide-react';
 import { CATEGORIES, PRODUCTS, formatCOP } from '../data/catalog';
-import { fetchProducts } from '../services/api';
 
 export default function CatalogSection({ activeCategory, onCategoryChange, onInspectProduct }) {
   const [query, setQuery] = useState('');
-  const [products, setProducts] = useState(PRODUCTS);
-
-  useEffect(() => {
-    let active = true;
-    fetchProducts().then((items) => {
-      if (active && Array.isArray(items) && items.length > 0) {
-        setProducts(items);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const filteredProducts = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return products.filter((product) => {
+    return PRODUCTS.filter((product) => {
       const matchesCategory = activeCategory === 'Todos' || product.category === activeCategory;
       const matchesQuery =
         !normalized ||
@@ -30,7 +16,7 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
         product.category.toLowerCase().includes(normalized);
       return matchesCategory && matchesQuery;
     });
-  }, [activeCategory, query, products]);
+  }, [activeCategory, query]);
 
   return (
     <section className="section" id="catalogo">
@@ -45,13 +31,12 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
         </div>
 
         <div className="catalog-controls">
-          <div className="filter-pills" role="tablist" aria-label="Filtrar por categoría">
+          <div className="filter-pills" role="group" aria-label="Filtrar por categoría">
             {CATEGORIES.map((category) => (
               <button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={activeCategory === category}
+                aria-pressed={activeCategory === category}
                 className={`filter-pill ${activeCategory === category ? 'is-active' : ''}`}
                 onClick={() => onCategoryChange(category)}
               >
@@ -61,7 +46,7 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
           </div>
 
           <div className="search-box">
-            <Search size={16} />
+            <Search size={16} aria-hidden="true" />
             <input
               type="search"
               value={query}
@@ -81,17 +66,10 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
           <div className="products-grid">
             {filteredProducts.map((product) => (
               <article key={product.id} className="product-card">
-                <div
+                <button
+                  type="button"
                   className="product-media"
-                  role="button"
-                  tabIndex={0}
                   onClick={() => onInspectProduct(product)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      onInspectProduct(product);
-                    }
-                  }}
                   aria-label={`Ver detalles de ${product.name}`}
                 >
                   {product.badge && (
@@ -107,7 +85,10 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
                   <img
                     src={product.image}
                     alt={product.name}
+                    width="600"
+                    height="600"
                     loading="lazy"
+                    decoding="async"
                     className={`product-img product-img--main ${
                       product.hoverImage ? 'has-hover' : ''
                     }`}
@@ -116,8 +97,11 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
                   {product.hoverImage && (
                     <img
                       src={product.hoverImage}
-                      alt={`${product.name} — vista alternativa`}
+                      alt=""
+                      width="600"
+                      height="600"
                       loading="lazy"
+                      decoding="async"
                       className="product-img product-img--hover"
                     />
                   )}
@@ -125,7 +109,7 @@ export default function CatalogSection({ activeCategory, onCategoryChange, onIns
                   <span className="product-quick-hint" aria-hidden="true">
                     <ZoomIn size={16} />
                   </span>
-                </div>
+                </button>
 
                 <div className="product-info">
                   <div>

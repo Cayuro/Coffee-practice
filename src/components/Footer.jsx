@@ -1,4 +1,5 @@
 import { BRAND, buildWhatsAppUrl } from '../data/catalog';
+import { WhatsAppLogo, InstagramLogo, TikTokLogo } from './SocialIcons';
 
 export default function Footer({ onOpenLegal }) {
   return (
@@ -9,6 +10,9 @@ export default function Footer({ onOpenLegal }) {
             <img
               src="/images/brand/pluton-wordmark-gold.png"
               alt="Plutón Joyería"
+              width="164"
+              height="38"
+              loading="lazy"
               className="footer-logo"
             />
             <p>
@@ -21,6 +25,9 @@ export default function Footer({ onOpenLegal }) {
             <h4>Explorar</h4>
             <ul>
               <li>
+                <a href="#reservas">Crear cuenta y Reservar</a>
+              </li>
+              <li>
                 <a href="#colecciones">Colecciones</a>
               </li>
               <li>
@@ -29,43 +36,56 @@ export default function Footer({ onOpenLegal }) {
               <li>
                 <a href="#fabricacion">Diseña tu Joya</a>
               </li>
-              <li>
-                <a href="#servicios">Servicios de Taller</a>
-              </li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h4>Contacto</h4>
+            <h4>Contacto y Redes</h4>
             <ul>
               <li>
                 <a
                   href={buildWhatsAppUrl('Hola Plutón Joyería, deseo recibir asesoría.')}
                   target="_blank"
                   rel="noreferrer"
+                  className="footer-social-link"
                 >
+                  <WhatsAppLogo size={16} />
                   WhatsApp: {BRAND.whatsappDisplay}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
-              </li>
-              <li>
-                <a href={BRAND.instagram} target="_blank" rel="noreferrer">
+                <a
+                  href={BRAND.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-social-link"
+                >
+                  <InstagramLogo size={16} />
                   Instagram {BRAND.instagramHandle}
                 </a>
               </li>
               <li>
-                <a href={BRAND.tiktok} target="_blank" rel="noreferrer">
+                <a
+                  href={BRAND.tiktok}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-social-link"
+                >
+                  <TikTokLogo size={16} />
                   TikTok {BRAND.tiktokHandle}
                 </a>
+              </li>
+              <li>
+                <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {BRAND.name}. Todos los derechos reservados.</span>
+          <span>
+            © {new Date().getFullYear()} {BRAND.name}. Todos los derechos reservados.
+          </span>
           <div className="footer-legal-links">
             <button type="button" onClick={() => onOpenLegal?.('privacy')}>
               Privacidad (Ley 1581)
@@ -74,7 +94,7 @@ export default function Footer({ onOpenLegal }) {
               Cookies
             </button>
             <button type="button" onClick={() => onOpenLegal?.('terms')}>
-              Términos
+              Términos y Condiciones
             </button>
           </div>
           <span>{BRAND.address}</span>

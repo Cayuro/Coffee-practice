@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import ReservationSection from './components/ReservationSection';
 import EditorialLookbook from './components/EditorialLookbook';
 import CatalogSection from './components/CatalogSection';
-import ReservationSection from './components/ReservationSection';
 import CustomJewelrySection from './components/CustomJewelrySection';
 import ServicesSection from './components/ServicesSection';
 import GoogleReviewsSection from './components/GoogleReviewsSection';
@@ -20,19 +20,19 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="contenido-principal">
         <Hero />
+        <ReservationSection onOpenLegal={setLegalDoc} />
         <EditorialLookbook onSelectCategory={setActiveCategory} />
         <CatalogSection
           activeCategory={activeCategory}
           onCategoryChange={setActiveCategory}
           onInspectProduct={setSelectedProduct}
         />
-        <ReservationSection onOpenLegal={setLegalDoc} />
         <CustomJewelrySection />
         <ServicesSection />
         <GoogleReviewsSection />
-        <ContactSection />
+        <ContactSection onOpenLegal={setLegalDoc} />
       </main>
       <Footer onOpenLegal={setLegalDoc} />
       <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />

@@ -38,7 +38,14 @@ export default function EditorialLookbook({ onSelectCategory }) {
                 className={`lookbook-tile ${layoutClass}`}
                 onClick={() => handlePick(tile.category)}
               >
-                <img src={tile.image} alt={tile.title} loading="lazy" />
+                <img
+                  src={tile.image}
+                  alt={tile.title}
+                  width="768"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="lookbook-overlay">
                   <span className="lookbook-tag">{tile.tag}</span>
                   <h3 className="lookbook-title">{tile.title}</h3>

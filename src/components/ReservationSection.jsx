@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarCheck, LogOut, ShieldCheck, UserPlus, LogIn } from 'lucide-react';
+import { CalendarCheck, LogOut, ShieldCheck, UserPlus, LogIn, Eye, EyeOff } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
 import {
   clearSession,
@@ -20,7 +20,13 @@ const BOOKING_ITEMS = [
 export default function ReservationSection({ onOpenLegal }) {
   const [session, setSession] = useState(() => getStoredSession());
   const [authTab, setAuthTab] = useState('register');
-  const [authForm, setAuthForm] = useState({ name: '', email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
+  const [authForm, setAuthForm] = useState({
+    name: '',
+    email: '',
+    password: '',
+    consentAccepted: false,
+  });
   const [authStatus, setAuthStatus] = useState({ type: '', text: '' });
   const [authLoading, setAuthLoading] = useState(false);
 
@@ -35,6 +41,7 @@ export default function ReservationSection({ onOpenLegal }) {
   const [resLoading, setResLoading] = useState(false);
   const [reservations, setReservations] = useState([]);
 
+  // Solo consulta /reservations cuando existe una sesión autenticada
   useEffect(() => {
     if (!session?.token) {
       setReservations([]);
@@ -50,6 +57,15 @@ export default function ReservationSection({ onOpenLegal }) {
   const handleAuthSubmit = async (event) => {
     event.preventDefault();
     setAuthStatus({ type: '', text: '' });
+
+    if (authTab === 'register' && !authForm.consentAccepted) {
+      setAuthStatus({
+        type: 'error',
+        text: 'Debes aceptar la Política de Privacidad (Ley 1581) y los Términos y Condiciones antes de crear tu cuenta.',
+      });
+      return;
+    }
+
     setAuthLoading(true);
 
     try {
@@ -57,7 +73,7 @@ export default function ReservationSection({ onOpenLegal }) {
         const res = await registerAccount(authForm);
         setAuthStatus({
           type: 'success',
-          text: res.message || 'Cuenta creada. Ahora inicia sesión.',
+          text: res.message || 'Cuenta creada. Ahora inicia sesión para reservar.',
         });
         setAuthTab('login');
       } else {
@@ -70,7 +86,8 @@ export default function ReservationSection({ onOpenLegal }) {
           user: { name: data.name, email: data.email },
         };
         setSession(nextSession);
-        setAuthForm({ name: '', email: '', password: '' });
+        setAuthForm({ name: '', email: '', password: '', consentAccepted: false });
+        setShowPassword(false);
         setAuthStatus({ type: 'success', text: `Sesión iniciada como ${data.name}.` });
       }
     } catch (err) {
@@ -133,10 +150,10 @@ export default function ReservationSection({ onOpenLegal }) {
       <div className="container">
         <div className="section-header">
           <span className="eyebrow">Citas & Apartado en Tienda</span>
-          <h2 className="section-title">Reserva tu Visita</h2>
+          <h2 className="section-title">Crea tu Cuenta y Reserva</h2>
           <p className="section-lead">
             Crea tu cuenta, inicia sesión y aparta tu cita en nuestro local de Medellín (máximo 2
-            piezas por reserva). Tu sesión se guarda de forma segura en <code>sessionStorage</code>.
+            piezas por reserva). Tu sesión se guarda únicamente en <code>sessionStorage</code>.
           </p>
         </div>
 
@@ -153,8 +170,9 @@ export default function ReservationSection({ onOpenLegal }) {
                   {session.user.email}
                 </p>
                 <p className="session-note">
-                  <ShieldCheck size={16} /> Token guardado en <code>sessionStorage</code>. Recargar
-                  mantiene tu sesión hasta que pulses «Cerrar sesión».
+                  <ShieldCheck size={16} aria-hidden="true" /> Token guardado en{' '}
+                  <code>sessionStorage</code>. Recargar mantiene tu sesión hasta que pulses «Cerrar
+                  sesión».
                 </p>
 
                 <button
@@ -163,36 +181,34 @@ export default function ReservationSection({ onOpenLegal }) {
                   onClick={handleLogout}
                   style={{ marginTop: '0.75rem' }}
                 >
-                  <LogOut size={16} />
+                  <LogOut size={16} aria-hidden="true" />
                   Cerrar sesión
                 </button>
               </div>
             ) : (
               <>
-                <div className="auth-tabs" role="tablist" aria-label="Acceso de cliente">
+                <div className="auth-tabs" role="group" aria-label="Acceso de cliente">
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={authTab === 'register'}
+                    aria-pressed={authTab === 'register'}
                     className={`filter-pill ${authTab === 'register' ? 'is-active' : ''}`}
                     onClick={() => {
                       setAuthTab('register');
                       setAuthStatus({ type: '', text: '' });
                     }}
                   >
-                    <UserPlus size={14} /> Crear cuenta
+                    <UserPlus size={14} aria-hidden="true" /> Crear cuenta
                   </button>
                   <button
                     type="button"
-                    role="tab"
-                    aria-selected={authTab === 'login'}
+                    aria-pressed={authTab === 'login'}
                     className={`filter-pill ${authTab === 'login' ? 'is-active' : ''}`}
                     onClick={() => {
                       setAuthTab('login');
                       setAuthStatus({ type: '', text: '' });
                     }}
                   >
-                    <LogIn size={14} /> Iniciar sesión
+                    <LogIn size={14} aria-hidden="true" /> Iniciar sesión
                   </button>
                 </div>
 
@@ -204,6 +220,7 @@ export default function ReservationSection({ onOpenLegal }) {
                         id="auth-name"
                         type="text"
                         required
+                        autoComplete="name"
                         value={authForm.name}
                         onChange={(e) => setAuthForm((p) => ({ ...p, name: e.target.value }))}
                         placeholder="Ej. Laura Gómez"
@@ -217,6 +234,7 @@ export default function ReservationSection({ onOpenLegal }) {
                       id="auth-email"
                       type="email"
                       required
+                      autoComplete="email"
                       value={authForm.email}
                       onChange={(e) => setAuthForm((p) => ({ ...p, email: e.target.value }))}
                       placeholder="correo@ejemplo.com"
@@ -225,16 +243,64 @@ export default function ReservationSection({ onOpenLegal }) {
 
                   <div className="form-field">
                     <label htmlFor="auth-password">Contraseña (mín. 6 caracteres)</label>
-                    <input
-                      id="auth-password"
-                      type="password"
-                      required
-                      minLength={6}
-                      value={authForm.password}
-                      onChange={(e) => setAuthForm((p) => ({ ...p, password: e.target.value }))}
-                      placeholder="••••••••"
-                    />
+                    <div className="password-field-wrap">
+                      <input
+                        id="auth-password"
+                        type={showPassword ? 'text' : 'password'}
+                        required
+                        minLength={6}
+                        autoComplete={authTab === 'register' ? 'new-password' : 'current-password'}
+                        value={authForm.password}
+                        onChange={(e) => setAuthForm((p) => ({ ...p, password: e.target.value }))}
+                        placeholder="••••••••"
+                      />
+                      <button
+                        type="button"
+                        className="password-toggle-btn"
+                        onClick={() => setShowPassword((prev) => !prev)}
+                        aria-label={showPassword ? 'Ocultar contraseña' : 'Ver contraseña'}
+                        aria-pressed={showPassword}
+                      >
+                        {showPassword ? (
+                          <EyeOff size={18} aria-hidden="true" />
+                        ) : (
+                          <Eye size={18} aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                   </div>
+
+                  {authTab === 'register' && (
+                    <label className="consent-check" htmlFor="auth-consent">
+                      <input
+                        id="auth-consent"
+                        type="checkbox"
+                        checked={authForm.consentAccepted}
+                        onChange={(e) =>
+                          setAuthForm((p) => ({ ...p, consentAccepted: e.target.checked }))
+                        }
+                      />
+                      <span>
+                        Autorizo el tratamiento de mis datos personales según la{' '}
+                        <button
+                          type="button"
+                          className="inline-legal-link"
+                          onClick={() => onOpenLegal('privacy')}
+                        >
+                          Política de Privacidad (Ley 1581)
+                        </button>{' '}
+                        y acepto los{' '}
+                        <button
+                          type="button"
+                          className="inline-legal-link"
+                          onClick={() => onOpenLegal('terms')}
+                        >
+                          Términos y Condiciones
+                        </button>
+                        .
+                      </span>
+                    </label>
+                  )}
 
                   <button
                     type="submit"
@@ -267,7 +333,7 @@ export default function ReservationSection({ onOpenLegal }) {
           {/* Panel de Formulario de Reserva */}
           <div className="booking-card">
             <h3 className="booking-subtitle">
-              <CalendarCheck size={18} /> Nueva Reserva (API)
+              <CalendarCheck size={18} aria-hidden="true" /> Nueva Reserva
             </h3>
 
             <form onSubmit={handleReservationSubmit} noValidate>
@@ -344,6 +410,14 @@ export default function ReservationSection({ onOpenLegal }) {
                     onClick={() => onOpenLegal('privacy')}
                   >
                     Política de Privacidad (Ley 1581)
+                  </button>{' '}
+                  y los{' '}
+                  <button
+                    type="button"
+                    className="inline-legal-link"
+                    onClick={() => onOpenLegal('terms')}
+                  >
+                    Términos y Condiciones
                   </button>
                   .
                 </span>

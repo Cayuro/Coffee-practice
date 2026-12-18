@@ -6,7 +6,8 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
@@ -19,14 +20,26 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        List<String> origins = properties.cors() != null && properties.cors().allowedOrigins() != null
-                ? properties.cors().allowedOrigins()
-                : List.of("http://localhost:5173", "http://localhost:5500", "https://*.vercel.app");
+        Set<String> patterns = new LinkedHashSet<>();
+        patterns.add("https://*.vercel.app");
+        patterns.add("http://localhost:*");
+        patterns.add("http://127.0.0.1:*");
+
+        if (properties.cors() != null && properties.cors().allowedOrigins() != null) {
+            for (String raw : properties.cors().allowedOrigins()) {
+                if (raw == null || raw.isBlank()) continue;
+                String clean = raw.trim().replaceAll("/+$", "");
+                if (!clean.isEmpty()) {
+                    patterns.add(clean);
+                }
+            }
+        }
 
         registry.addMapping("/**")
-                .allowedOriginPatterns(origins.toArray(String[]::new))
+                .allowedOriginPatterns(patterns.toArray(String[]::new))
                 .allowedMethods("GET", "POST", "OPTIONS")
-                .allowedHeaders("*");
+                .allowedHeaders("*")
+                .maxAge(3600);
     }
 
     @Bean

@@ -30,8 +30,8 @@ public class InMemoryProductRepository implements ProductRepository {
                     "ANIES-010",
                     "Oro 18K • Esmeraldas Colombianas • Talla 10",
                     "Esmeralda Natural",
-                    "/images/products/anillo-esmeraldas-dual.jpg",
-                    "/images/products/anillo-esmeraldas-dual-hover.jpg",
+                    "/images/products/anillo-esmeraldas-dual.webp",
+                    "/images/products/anillo-esmeraldas-dual-hover.webp",
                     "Anillo abierto en oro 18K engastado con dos esmeraldas colombianas de corte esmeralda."
             ),
             new Product(
@@ -42,7 +42,7 @@ public class InMemoryProductRepository implements ProductRepository {
                     "CADCU-18K",
                     "Oro Amarillo 18K • 45 cm – 60 cm",
                     "Clásico Plutón",
-                    "/images/editorial/cubana-roca.png",
+                    "/images/editorial/cubana-roca.webp",
                     null,
                     "Cadena tejido cubano elaborada en oro de 18 kilates certificado con cierre reforzado."
             ),
@@ -54,7 +54,7 @@ public class InMemoryProductRepository implements ProductRepository {
                     "TOPDI00270",
                     "Oro 18K • Diamante Natural • 3mm",
                     "Diamante Natural",
-                    "/images/products/topos-diamante.png",
+                    "/images/products/topos-diamante.webp",
                     null,
                     "Topos con diamante natural engastados en oro 18K, un clásico atemporal."
             ),
@@ -66,7 +66,7 @@ public class InMemoryProductRepository implements ProductRepository {
                     "DIJZA00160",
                     "Oro Amarillo 18K • Zafiro Azul Natural",
                     "Gema Natural",
-                    "/images/products/dije-zafiro.jpg",
+                    "/images/products/dije-zafiro.webp",
                     null,
                     "Dije de zafiro azul en corte ovalado engastado en oro amarillo 18K."
             ),
@@ -78,8 +78,8 @@ public class InMemoryProductRepository implements ProductRepository {
                     "CANEN00103",
                     "Oro 18K • Acabado Entorchado • Gran Presencia",
                     null,
-                    "/images/products/candongas-entorchadas.jpg",
-                    "/images/products/candongas-entorchadas-hover.jpg",
+                    "/images/products/candongas-entorchadas.webp",
+                    "/images/products/candongas-entorchadas-hover.webp",
                     "Candongas entorchadas grandes elaboradas en oro 18K."
             ),
             new Product(
@@ -90,7 +90,7 @@ public class InMemoryProductRepository implements ProductRepository {
                     "PULTEN-18K",
                     "Oro 18K • Engaste Continuo • Bajo Pedido",
                     "Alta Joyería",
-                    "/images/editorial/pulsera-tenis.png",
+                    "/images/editorial/pulsera-tenis.webp",
                     null,
                     "Brazalete tenis en oro 18K con línea continua de gemas y broche de doble seguridad."
             ),
@@ -102,7 +102,7 @@ public class InMemoryProductRepository implements ProductRepository {
                     "ANIGC-18K",
                     "Oro Amarillo 18K • Diseño Geométrico",
                     null,
-                    "/images/editorial/anillo-eslabon.png",
+                    "/images/editorial/anillo-eslabon.webp",
                     null,
                     "Anillo de inspiración eslabón en oro 18K pulido a mano en nuestro taller de Medellín."
             )

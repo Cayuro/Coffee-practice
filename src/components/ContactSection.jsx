@@ -1,29 +1,44 @@
 import { useState } from 'react';
-import { MapPin, Phone, Mail, Instagram, Clock, Send } from 'lucide-react';
+import { MapPin, Mail, Clock, Send } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '../data/catalog';
 import { submitInquiry } from '../services/api';
+import { WhatsAppLogo, InstagramLogo, TikTokLogo } from './SocialIcons';
 
-export default function ContactSection() {
+export default function ContactSection({ onOpenLegal }) {
   const [form, setForm] = useState({
     name: '',
     phone: '',
     topic: 'Consulta sobre una joya del catálogo',
     message: '',
+    consentAccepted: false,
   });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState({ type: '', text: '' });
 
   const handleChange = (event) => {
-    const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = event.target;
+    setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setStatus({ type: '', text: '' });
+
+    if (!form.consentAccepted) {
+      setStatus({
+        type: 'error',
+        text: 'Debes aceptar la Política de Privacidad (Ley 1581) y los Términos y Condiciones antes de enviar tus datos.',
+      });
+      return;
+    }
+
     const result = await submitInquiry(form);
     if (result?.whatsappRedirectUrl) {
       window.open(result.whatsappRedirectUrl, '_blank', 'noopener,noreferrer');
     }
-    setSent(true);
+    setStatus({
+      type: 'success',
+      text: '¡Listo! Abrimos WhatsApp con tu mensaje preparado para que recibas atención directa.',
+    });
   };
 
   return (
@@ -50,7 +65,7 @@ export default function ContactSection() {
 
             <ul className="contact-list">
               <li>
-                <Phone size={18} />
+                <WhatsAppLogo size={18} />
                 <div>
                   <small>WhatsApp Directo</small>
                   <a
@@ -63,42 +78,57 @@ export default function ContactSection() {
                 </div>
               </li>
               <li>
-                <MapPin size={18} />
+                <MapPin size={18} aria-hidden="true" />
                 <div>
                   <small>Punto de Venta</small>
                   <span>{BRAND.address}</span>
                 </div>
               </li>
               <li>
-                <Clock size={18} />
+                <Clock size={18} aria-hidden="true" />
                 <div>
                   <small>Horario</small>
                   <span>{BRAND.hours}</span>
                 </div>
               </li>
               <li>
-                <Mail size={18} />
+                <Mail size={18} aria-hidden="true" />
                 <div>
                   <small>Correo</small>
                   <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
                 </div>
               </li>
-              <li>
-                <Instagram size={18} />
-                <div>
-                  <small>Redes Sociales</small>
-                  <span>
-                    <a href={BRAND.instagram} target="_blank" rel="noreferrer">
-                      Instagram {BRAND.instagramHandle}
-                    </a>{' '}
-                    ·{' '}
-                    <a href={BRAND.tiktok} target="_blank" rel="noreferrer">
-                      TikTok {BRAND.tiktokHandle}
-                    </a>
-                  </span>
-                </div>
-              </li>
             </ul>
+
+            <div className="social-pill-row" aria-label="Redes sociales de Plutón Joyería">
+              <a
+                href={buildWhatsAppUrl('Hola Plutón Joyería, necesito asesoría.')}
+                target="_blank"
+                rel="noreferrer"
+                className="social-brand-pill"
+              >
+                <WhatsAppLogo size={18} />
+                WhatsApp
+              </a>
+              <a
+                href={BRAND.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="social-brand-pill"
+              >
+                <InstagramLogo size={18} />
+                Instagram
+              </a>
+              <a
+                href={BRAND.tiktok}
+                target="_blank"
+                rel="noreferrer"
+                className="social-brand-pill"
+              >
+                <TikTokLogo size={18} />
+                TikTok
+              </a>
+            </div>
           </div>
 
           <form className="contact-form-card" onSubmit={handleSubmit}>
@@ -160,14 +190,48 @@ export default function ContactSection() {
               />
             </div>
 
+            <label className="consent-check" htmlFor="contact-consent">
+              <input
+                id="contact-consent"
+                name="consentAccepted"
+                type="checkbox"
+                checked={form.consentAccepted}
+                onChange={handleChange}
+              />
+              <span>
+                Autorizo el tratamiento de mis datos según la{' '}
+                <button
+                  type="button"
+                  className="inline-legal-link"
+                  onClick={() => onOpenLegal?.('privacy')}
+                >
+                  Política de Privacidad (Ley 1581)
+                </button>{' '}
+                y acepto los{' '}
+                <button
+                  type="button"
+                  className="inline-legal-link"
+                  onClick={() => onOpenLegal?.('terms')}
+                >
+                  Términos y Condiciones
+                </button>
+                .
+              </span>
+            </label>
+
             <button type="submit" className="btn-pill btn-pill-primary" style={{ width: '100%' }}>
-              <Send size={16} />
+              <Send size={16} aria-hidden="true" />
               Enviar Mensaje por WhatsApp
             </button>
 
-            {sent && (
-              <p className="form-feedback" role="status">
-                ¡Listo! Abrimos WhatsApp con tu mensaje preparado para que recibas atención directa.
+            {status.text && (
+              <p
+                className={`form-feedback ${
+                  status.type === 'error' ? 'form-feedback--error' : ''
+                }`}
+                role="status"
+              >
+                {status.text}
               </p>
             )}
           </form>

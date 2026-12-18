@@ -8,7 +8,7 @@ export default function Hero() {
         <div className="container hero-grid">
           <div>
             <span className="hero-kicker">
-              <Sparkles size={14} />
+              <Sparkles size={14} aria-hidden="true" />
               Alta Joyería Artesanal · Medellín
             </span>
 
@@ -22,12 +22,12 @@ export default function Hero() {
             </p>
 
             <div className="hero-cta-group">
-              <a href="#catalogo" className="btn-pill btn-pill-gold">
-                Explorar Catálogo
-                <ArrowRight size={16} />
+              <a href="#reservas" className="btn-pill btn-pill-gold">
+                Crear Cuenta y Reservar
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <a href="#fabricacion" className="btn-pill btn-pill-outline-light">
-                Diseña tu Joya
+              <a href="#catalogo" className="btn-pill btn-pill-outline-light">
+                Explorar Catálogo
               </a>
             </div>
 
@@ -52,6 +52,10 @@ export default function Hero() {
               <img
                 src="/images/editorial/collar-3d.png"
                 alt="Collar escultórico en oro 18K de Plutón Joyería"
+                width="800"
+                height="870"
+                fetchPriority="high"
+                decoding="async"
               />
 
               <div className="hero-stage-caption">
@@ -62,6 +66,8 @@ export default function Hero() {
                 <img
                   src="/images/brand/pluton-emblem.png"
                   alt="Emblema Plutón"
+                  width="36"
+                  height="36"
                   className="hero-emblem-badge"
                 />
               </div>
@@ -73,19 +79,19 @@ export default function Hero() {
       <div className="trust-strip">
         <div className="container trust-grid">
           <div className="trust-item">
-            <ShieldCheck size={18} />
+            <ShieldCheck size={18} aria-hidden="true" />
             <span>Garantía de Pureza 18K</span>
           </div>
           <div className="trust-item">
-            <Gem size={18} />
+            <Gem size={18} aria-hidden="true" />
             <span>Gemas Naturales Certificadas</span>
           </div>
           <div className="trust-item">
-            <Sparkles size={18} />
+            <Sparkles size={18} aria-hidden="true" />
             <span>Fabricación Personalizada</span>
           </div>
           <div className="trust-item">
-            <MapPin size={18} />
+            <MapPin size={18} aria-hidden="true" />
             <span>Punto Físico en Medellín</span>
           </div>
         </div>
