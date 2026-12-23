@@ -1,19 +1,22 @@
 package com.plutonjoyeria.api.service;
 
+import com.plutonjoyeria.api.client.GoogleTokenVerifierClient;
+import com.plutonjoyeria.api.config.PlutonProperties;
+import com.plutonjoyeria.api.dto.GoogleAuthRequest;
 import com.plutonjoyeria.api.dto.LoginRequest;
 import com.plutonjoyeria.api.dto.RegisterRequest;
 import com.plutonjoyeria.api.dto.TokenResponse;
 import com.plutonjoyeria.api.exception.UnauthorizedException;
 import com.plutonjoyeria.api.model.UserAccount;
 import com.plutonjoyeria.api.repository.UserRepository;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Base64;
-import java.util.HexFormat;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -21,11 +24,23 @@ import java.util.concurrent.ConcurrentHashMap;
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
-    private final Map<String, String> sessionsByToken = new ConcurrentHashMap<>();
+    private final GoogleTokenVerifierClient googleTokenVerifierClient;
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final Map<String, SessionEntry> sessionsByToken = new ConcurrentHashMap<>();
     private final SecureRandom secureRandom = new SecureRandom();
+    private final Duration sessionTtl;
 
-    public AuthServiceImpl(UserRepository userRepository) {
+    public AuthServiceImpl(
+            UserRepository userRepository,
+            GoogleTokenVerifierClient googleTokenVerifierClient,
+            PlutonProperties properties
+    ) {
         this.userRepository = userRepository;
+        this.googleTokenVerifierClient = googleTokenVerifierClient;
+        int minutes = (properties.auth() != null && properties.auth().sessionTtlMinutes() != null)
+                ? properties.auth().sessionTtlMinutes()
+                : 120;
+        this.sessionTtl = Duration.ofMinutes(minutes);
     }
 
     @Override
@@ -38,7 +53,8 @@ public class AuthServiceImpl implements AuthService {
         UserAccount account = new UserAccount(
                 request.name().trim(),
                 email,
-                hashPassword(request.password())
+                passwordEncoder.encode(request.password()),
+                "LOCAL"
         );
         return userRepository.save(account);
     }
@@ -49,14 +65,35 @@ public class AuthServiceImpl implements AuthService {
         UserAccount user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UnauthorizedException("Correo o contraseña incorrectos."));
 
-        if (!user.passwordHash().equals(hashPassword(request.password()))) {
+        if (user.passwordHash() == null || !passwordEncoder.matches(request.password(), user.passwordHash())) {
             throw new UnauthorizedException("Correo o contraseña incorrectos.");
         }
 
-        String token = generateToken();
-        sessionsByToken.put(token, user.email());
+        return issueSession(user);
+    }
 
-        return new TokenResponse(token, "bearer", user.name(), user.email());
+    @Override
+    public TokenResponse loginWithGoogle(GoogleAuthRequest request) {
+        GoogleTokenVerifierClient.GoogleUserProfile profile =
+                googleTokenVerifierClient.verifyIdToken(request.idToken());
+
+        UserAccount user = userRepository.findByEmail(profile.email())
+                .orElseGet(() -> userRepository.save(new UserAccount(
+                        profile.name(),
+                        profile.email(),
+                        null,
+                        "GOOGLE"
+                )));
+
+        return issueSession(user);
+    }
+
+    @Override
+    public void logout(String authorizationHeader) {
+        if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+            String token = authorizationHeader.substring(7).trim();
+            sessionsByToken.remove(token);
+        }
     }
 
     @Override
@@ -66,13 +103,20 @@ public class AuthServiceImpl implements AuthService {
         }
 
         String token = authorizationHeader.substring(7).trim();
-        String email = sessionsByToken.get(token);
-        if (email == null) {
-            throw new UnauthorizedException("Tu sesión expiró o el token no es válido.");
+        SessionEntry entry = sessionsByToken.get(token);
+        if (entry == null || Instant.now().isAfter(entry.expiresAt())) {
+            sessionsByToken.remove(token);
+            throw new UnauthorizedException("Tu sesión expiró o no es válida. Inicia sesión nuevamente.");
         }
 
-        return userRepository.findByEmail(email)
+        return userRepository.findByEmail(entry.email())
                 .orElseThrow(() -> new UnauthorizedException("Usuario no encontrado para esta sesión."));
+    }
+
+    private TokenResponse issueSession(UserAccount user) {
+        String token = generateToken();
+        sessionsByToken.put(token, new SessionEntry(user.email(), Instant.now().plus(sessionTtl)));
+        return new TokenResponse(token, "bearer", user.name(), user.email());
     }
 
     private String generateToken() {
@@ -81,13 +125,5 @@ public class AuthServiceImpl implements AuthService {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
-    private String hashPassword(String raw) {
-        try {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] digest = md.digest(("pluton-v1:" + raw).getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(digest);
-        } catch (NoSuchAlgorithmException ex) {
-            throw new IllegalStateException("SHA-256 no disponible", ex);
-        }
-    }
+    private record SessionEntry(String email, Instant expiresAt) {}
 }

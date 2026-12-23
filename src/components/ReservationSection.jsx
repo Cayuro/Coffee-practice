@@ -2,14 +2,16 @@ import { useEffect, useState } from 'react';
 import { CalendarCheck, LogOut, ShieldCheck, UserPlus, LogIn, Eye, EyeOff } from 'lucide-react';
 import { PRODUCTS } from '../data/catalog';
 import {
-  clearSession,
   createReservation,
   fetchMyReservations,
   getStoredSession,
   loginAccount,
+  loginWithGoogle,
+  logoutAccount,
   registerAccount,
 } from '../services/api';
 import { validateReservation } from '../utils/validation';
+import GoogleSignInButton from './GoogleSignInButton';
 
 const BOOKING_ITEMS = [
   ...PRODUCTS.map((p) => p.name),
@@ -97,8 +99,8 @@ export default function ReservationSection({ onOpenLegal }) {
     }
   };
 
-  const handleLogout = () => {
-    clearSession();
+  const handleLogout = async () => {
+    await logoutAccount();
     setSession(null);
     setReservations([]);
     setAuthStatus({ type: '', text: '' });
@@ -110,6 +112,31 @@ export default function ReservationSection({ onOpenLegal }) {
       quantity: 1,
       consentAccepted: false,
     });
+  };
+
+  const handleGoogleCredential = async (idToken) => {
+    setAuthStatus({ type: '', text: '' });
+    if (authTab === 'register' && !authForm.consentAccepted) {
+      setAuthStatus({
+        type: 'error',
+        text: 'Marca primero la casilla de Política de Privacidad (Ley 1581) para continuar con Google.',
+      });
+      return;
+    }
+
+    setAuthLoading(true);
+    try {
+      const data = await loginWithGoogle({ idToken, consentAccepted: true });
+      setSession({
+        token: data.access_token,
+        user: { name: data.name, email: data.email },
+      });
+      setAuthStatus({ type: 'success', text: `Sesión iniciada con Google como ${data.name}.` });
+    } catch (err) {
+      setAuthStatus({ type: 'error', text: err.message });
+    } finally {
+      setAuthLoading(false);
+    }
   };
 
   const handleReservationSubmit = async (event) => {
@@ -324,6 +351,11 @@ export default function ReservationSection({ onOpenLegal }) {
                       {authStatus.text}
                     </p>
                   )}
+
+                  <GoogleSignInButton
+                    onCredential={handleGoogleCredential}
+                    disabled={authLoading}
+                  />
                 </form>
               </>
             )}

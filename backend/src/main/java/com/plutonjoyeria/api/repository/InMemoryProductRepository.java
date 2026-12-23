@@ -1,12 +1,14 @@
 package com.plutonjoyeria.api.repository;
 
 import com.plutonjoyeria.api.model.Product;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
+@Profile("!postgres")
 public class InMemoryProductRepository implements ProductRepository {
 
     private static final List<Product> PRODUCTS = List.of(

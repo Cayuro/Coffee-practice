@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 const LEGAL_DOCS = {
@@ -31,29 +31,42 @@ const LEGAL_DOCS = {
 };
 
 export default function LegalModal({ docKey, onClose }) {
-  useEffect(() => {
-    if (!docKey) return;
-    const handleKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [docKey, onClose]);
+  const dialogRef = useRef(null);
+  const doc = docKey ? LEGAL_DOCS[docKey] : null;
 
-  if (!docKey || !LEGAL_DOCS[docKey]) return null;
-  const doc = LEGAL_DOCS[docKey];
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (doc) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [doc]);
+
+  if (!doc) {
+    return <dialog ref={dialogRef} className="native-dialog" aria-hidden="true" />;
+  }
 
   return (
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="native-dialog native-dialog--legal"
       aria-labelledby="legal-modal-title"
-      onClick={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === dialogRef.current) onClose();
+      }}
     >
-      <div className="legal-dialog" onClick={(e) => e.stopPropagation()}>
+      <div className="legal-dialog">
         <button type="button" className="modal-close" onClick={onClose} aria-label="Cerrar">
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
         <span className="eyebrow">{doc.version}</span>
         <h3 id="legal-modal-title">{doc.title}</h3>
@@ -63,6 +76,6 @@ export default function LegalModal({ docKey, onClose }) {
           ))}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

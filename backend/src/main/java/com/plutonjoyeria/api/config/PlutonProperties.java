@@ -8,9 +8,12 @@ import java.util.List;
 public record PlutonProperties(
         Cors cors,
         String whatsappNumber,
+        Auth auth,
         Google google
 ) {
     public record Cors(List<String> allowedOrigins) {}
 
-    public record Google(String placeId, String apiKey, String language) {}
+    public record Auth(Integer sessionTtlMinutes) {}
+
+    public record Google(String placeId, String apiKey, String clientId, String language) {}
 }

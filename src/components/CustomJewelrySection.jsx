@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { MessageCircle, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/catalog';
+import { WhatsAppLogo } from './SocialIcons';
 
 const JEWEL_TYPES = ['Anillo', 'Argollas Matrimoniales', 'Aretes', 'Cadena', 'Pulsera', 'Dije'];
 const METALS = ['Oro Amarillo 18K', 'Oro Rosa 18K', 'Oro Blanco 18K'];
@@ -129,7 +130,7 @@ export default function CustomJewelrySection() {
               className="btn-pill btn-pill-sage"
               style={{ width: '100%' }}
             >
-              <MessageCircle size={16} />
+              <WhatsAppLogo size={16} />
               Cotizar por WhatsApp
             </a>
           </aside>

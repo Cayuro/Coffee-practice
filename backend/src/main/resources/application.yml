@@ -1,11 +1,21 @@
 server:
   port: ${PORT:8080}
 
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
+
 pluton:
   cors:
     allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,https://*.vercel.app}
   whatsapp-number: ${WHATSAPP_NUMBER:573206658171}
+  auth:
+    session-ttl-minutes: ${SESSION_TTL_MINUTES:120}
   google:
     place-id: ${GOOGLE_PLACE_ID:ChIJQxyEZQApRI4Rkcx79NcJb8Q}
     api-key: ${GOOGLE_PLACES_API_KEY:}
+    client-id: ${GOOGLE_CLIENT_ID:}
     language: es

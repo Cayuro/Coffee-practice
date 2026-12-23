@@ -90,6 +90,46 @@ export async function loginAccount({ email, password }) {
   }
 }
 
+export async function loginWithGoogle({ idToken, consentAccepted }) {
+  try {
+    const response = await fetch(`${API_BASE}/auth/google`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken, consentAccepted }),
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        await parseErrorMessage(response, 'No pudimos completar el ingreso con Google. Intenta de nuevo.')
+      );
+    }
+
+    const data = await response.json();
+    saveSession(data.access_token, { name: data.name, email: data.email });
+    return data;
+  } catch (err) {
+    if (err instanceof TypeError) {
+      throw new Error(SERVICE_UNAVAILABLE_MSG);
+    }
+    throw err;
+  }
+}
+
+export async function logoutAccount() {
+  const session = getStoredSession();
+  clearSession();
+  if (!session?.token) return;
+
+  try {
+    await fetch(`${API_BASE}/logout`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${session.token}` },
+    });
+  } catch {
+    // La sesión local ya quedó cerrada
+  }
+}
+
 export async function createReservation(payload) {
   const session = getStoredSession();
   if (!session?.token) {

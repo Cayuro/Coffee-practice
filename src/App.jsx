@@ -7,6 +7,7 @@ import CatalogSection from './components/CatalogSection';
 import CustomJewelrySection from './components/CustomJewelrySection';
 import ServicesSection from './components/ServicesSection';
 import GoogleReviewsSection from './components/GoogleReviewsSection';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ProductModal from './components/ProductModal';
@@ -32,6 +33,7 @@ export default function App() {
         <CustomJewelrySection />
         <ServicesSection />
         <GoogleReviewsSection />
+        <FaqSection />
         <ContactSection onOpenLegal={setLegalDoc} />
       </main>
       <Footer onOpenLegal={setLegalDoc} />

@@ -1,24 +1,31 @@
-import { useEffect, useState } from 'react';
-import { X, MessageCircle, ZoomIn, ZoomOut, ShieldCheck } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { X, ZoomIn, ZoomOut, ShieldCheck } from 'lucide-react';
 import { buildWhatsAppUrl, formatCOP } from '../data/catalog';
+import { WhatsAppLogo } from './SocialIcons';
 
 export default function ProductModal({ product, onClose }) {
+  const dialogRef = useRef(null);
   const [activeImage, setActiveImage] = useState(product?.image || '');
   const [zoomed, setZoomed] = useState(false);
 
   useEffect(() => {
-    if (!product) return;
-    setActiveImage(product.image);
-    setZoomed(false);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
 
-    const handleKey = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [product, onClose]);
+    if (product) {
+      setActiveImage(product.image);
+      setZoomed(false);
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [product]);
 
-  if (!product) return null;
+  if (!product) {
+    return <dialog ref={dialogRef} className="native-dialog" aria-hidden="true" />;
+  }
 
   const images = [product.image, product.hoverImage].filter(Boolean);
   const consultUrl = buildWhatsAppUrl(
@@ -26,21 +33,26 @@ export default function ProductModal({ product, onClose }) {
   );
 
   return (
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="native-dialog native-dialog--product"
       aria-labelledby="modal-product-title"
-      onClick={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === dialogRef.current) onClose();
+      }}
     >
-      <div className="modal-dialog" onClick={(event) => event.stopPropagation()}>
+      <div className="modal-dialog">
         <button
           type="button"
           className="modal-close"
           onClick={onClose}
           aria-label="Cerrar vista de detalle"
         >
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
 
         <div className="modal-gallery">
@@ -49,7 +61,7 @@ export default function ProductModal({ product, onClose }) {
             onClick={() => setZoomed((prev) => !prev)}
             title={zoomed ? 'Reducir zoom' : 'Ampliar imagen'}
           >
-            <img src={activeImage} alt={product.name} />
+            <img src={activeImage} alt={product.name} width="600" height="600" />
           </div>
 
           <div
@@ -72,7 +84,7 @@ export default function ProductModal({ product, onClose }) {
                   }}
                   aria-label={`Ver foto ${index + 1} de ${product.name}`}
                 >
-                  <img src={src} alt="" />
+                  <img src={src} alt="" width="64" height="64" />
                 </button>
               ))}
             </div>
@@ -83,7 +95,7 @@ export default function ProductModal({ product, onClose }) {
               onClick={() => setZoomed((prev) => !prev)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
             >
-              {zoomed ? <ZoomOut size={14} /> : <ZoomIn size={14} />}
+              {zoomed ? <ZoomOut size={14} aria-hidden="true" /> : <ZoomIn size={14} aria-hidden="true" />}
               {zoomed ? 'Alejar' : 'Acercar'}
             </button>
           </div>
@@ -114,7 +126,8 @@ export default function ProductModal({ product, onClose }) {
               marginTop: '0.25rem',
             }}
           >
-            <ShieldCheck size={16} /> Oro 18K garantizado · Asesoría directa sin pagos en línea
+            <ShieldCheck size={16} aria-hidden="true" /> Oro 18K garantizado · Asesoría directa sin
+            pagos en línea
           </p>
 
           <div style={{ marginTop: '0.75rem' }}>
@@ -125,12 +138,12 @@ export default function ProductModal({ product, onClose }) {
               className="btn-pill btn-pill-primary"
               style={{ width: '100%' }}
             >
-              <MessageCircle size={16} />
+              <WhatsAppLogo size={16} />
               Consultar por WhatsApp
             </a>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

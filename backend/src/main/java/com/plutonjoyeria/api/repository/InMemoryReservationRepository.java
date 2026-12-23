@@ -1,12 +1,14 @@
 package com.plutonjoyeria.api.repository;
 
 import com.plutonjoyeria.api.model.Reservation;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 @Repository
+@Profile("!postgres")
 public class InMemoryReservationRepository implements ReservationRepository {
 
     private final List<Reservation> reservations = new CopyOnWriteArrayList<>();
